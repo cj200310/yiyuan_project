@@ -1,0 +1,473 @@
+/* 数据概览页面样式 - 医院环境主题 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f4f8 0%, #f5fafc 100%);
+  padding: 24rpx;
+}
+
+/* 头部区域 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+  padding: 20rpx 24rpx;
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(30, 136, 229, 0.3);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.date-info text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 统计卡片网格 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+/* 统计卡片 */
+.stat-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.stat-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 图标容器 */
+.stat-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon-wrap.blue {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+}
+
+.stat-icon-wrap.orange {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+}
+
+.stat-icon-wrap.cyan {
+  background: linear-gradient(135deg, #E0F7FA 0%, #B2EBF2 100%);
+}
+
+.stat-icon-wrap.red {
+  background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+}
+
+.stat-icon-wrap.green {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+}
+
+.stat-icon-wrap.purple {
+  background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+}
+
+.stat-icon {
+  font-size: 36rpx;
+}
+
+/* 卡片内容 */
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin-bottom: 6rpx;
+}
+
+.stat-label {
+  display: block;
+  font-size: 26rpx;
+  color: #546E7A;
+  margin-bottom: 4rpx;
+}
+
+.stat-sub {
+  display: block;
+  font-size: 22rpx;
+  color: #90A4AE;
+}
+
+/* 图表区域 */
+.chart-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1A237E;
+  position: relative;
+  padding-left: 16rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 28rpx;
+  background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+  border-radius: 3rpx;
+}
+
+/* 时间筛选器 */
+.time-filter {
+  display: flex;
+  gap: 12rpx;
+  background: #F5F7FA;
+  padding: 8rpx;
+  border-radius: 12rpx;
+}
+
+.filter-item {
+  padding: 10rpx 24rpx;
+  font-size: 24rpx;
+  color: #607D8B;
+  border-radius: 10rpx;
+  transition: all 0.3s ease;
+}
+
+.filter-item.active {
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  color: #fff;
+}
+
+/* 图表卡片 */
+.chart-card {
+  margin-bottom: 32rpx;
+}
+
+.chart-card:last-child {
+  margin-bottom: 0;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.chart-title {
+  font-size: 28rpx;
+  color: #37474F;
+  font-weight: 500;
+}
+
+.chart-unit {
+  font-size: 24rpx;
+  color: #90A4AE;
+}
+
+/* 图表容器 */
+.chart-container {
+  display: flex;
+  height: 280rpx;
+  padding-top: 16rpx;
+}
+
+.chart-y-axis {
+  width: 60rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 12rpx;
+}
+
+.chart-y-axis text {
+  font-size: 22rpx;
+  color: #90A4AE;
+  text-align: right;
+}
+
+.chart-area {
+  flex: 1;
+  position: relative;
+  border-bottom: 2rpx solid #ECEFF1;
+  border-left: 2rpx solid #ECEFF1;
+}
+
+/* 柱状图 */
+.chart-bar-group {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% - 36rpx);
+}
+
+.chart-bar {
+  position: absolute;
+  width: 40rpx;
+  bottom: 0;
+  background: linear-gradient(180deg, #42A5F5 0%, #1E88E5 100%);
+  border-radius: 8rpx 8rpx 0 0;
+  margin-left: -20rpx;
+  transition: height 0.5s ease;
+}
+
+.chart-bar-group.humidity .chart-bar {
+  background: linear-gradient(180deg, #4DB6AC 0%, #00897B 100%);
+}
+
+/* 柱状图提示 */
+.bar-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8rpx 14rpx;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 20rpx;
+  border-radius: 8rpx;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  margin-bottom: 8rpx;
+}
+
+.chart-bar:active .bar-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 折线点 */
+.chart-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% - 36rpx);
+}
+
+.chart-point {
+  position: absolute;
+  transform: translate(-50%, 50%);
+}
+
+.point-dot {
+  width: 14rpx;
+  height: 14rpx;
+  background: #1E88E5;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  box-shadow: 0 2rpx 8rpx rgba(30, 136, 229, 0.4);
+}
+
+/* X轴标签 */
+.chart-x-axis {
+  position: absolute;
+  bottom: -36rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.chart-x-axis text {
+  font-size: 22rpx;
+  color: #90A4AE;
+}
+
+/* 报警统计区域 */
+.alarm-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.alarm-chart {
+  display: flex;
+  align-items: center;
+  gap: 40rpx;
+  padding-top: 16rpx;
+}
+
+/* 饼图 */
+.pie-chart {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: #F5F7FA;
+  position: relative;
+  overflow: hidden;
+}
+
+.pie-slice {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.pie-slice.co {
+  background: linear-gradient(135deg, #EF5350 0%, #E53935 100%);
+}
+
+.pie-slice.temp {
+  background: linear-gradient(135deg, #FF7043 0%, #F4511E 100%);
+}
+
+.pie-slice.humidity {
+  background: linear-gradient(135deg, #4DB6AC 0%, #00897B 100%);
+}
+
+.pie-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110rpx;
+  height: 110rpx;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.pie-total {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1A237E;
+}
+
+.pie-label {
+  font-size: 22rpx;
+  color: #90A4AE;
+}
+
+/* 图例 */
+.alarm-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.legend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 6rpx;
+}
+
+.legend-dot.co {
+  background: linear-gradient(135deg, #EF5350 0%, #E53935 100%);
+}
+
+.legend-dot.temp {
+  background: linear-gradient(135deg, #FF7043 0%, #F4511E 100%);
+}
+
+.legend-dot.humidity {
+  background: linear-gradient(135deg, #4DB6AC 0%, #00897B 100%);
+}
+
+.legend-label {
+  flex: 1;
+  font-size: 28rpx;
+  color: #455A64;
+}
+
+.legend-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1A237E;
+}
+
+/* 快速操作区 */
+.quick-actions {
+  display: flex;
+  gap: 24rpx;
+  padding-bottom: 40rpx;
+}
+
+.quick-btn {
+  flex: 1;
+  height: 96rpx;
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 500;
+  border-radius: 16rpx;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(30, 136, 229, 0.3);
+  transition: all 0.3s ease;
+}
+
+.quick-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(30, 136, 229, 0.3);
+}
+
+.quick-btn:last-child {
+  background: #fff;
+  color: #1E88E5;
+  border: 2rpx solid #1E88E5;
+  box-shadow: none;
+}
+
+.quick-btn:last-child:active {
+  background: #F5F7FA;
+}
+
+/* 医院主题配色 */
+/* 主色：蓝色系 - 代表专业、信任、科技 */
+/* 辅助色：绿色系 - 代表健康、生命、自然 */
+/* 强调色：橙色/红色 - 用于报警和重要提示 */
+/* 中性色：灰色系 - 用于文本和背景 */

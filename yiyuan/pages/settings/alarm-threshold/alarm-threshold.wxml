@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="header">
+    <text class="title">报警阈值设置</text>
+  </view>
+  
+  <view class="form-section">
+    <view class="form-title">CO浓度阈值</view>
+    <view class="form-item">
+      <text class="form-label">CO浓度上限</text>
+      <view class="form-input-group">
+        <input class="form-input" type="digit" value="{{thresholds.co_threshold}}" bindinput="onCoThresholdInput" />
+        <text class="form-unit">ppm</text>
+      </view>
+    </view>
+    <view class="form-hint">当CO浓度超过此值时触发报警，自动开窗90°</view>
+  </view>
+  
+  <view class="form-section">
+    <view class="form-title">温度阈值</view>
+    <view class="form-item">
+      <text class="form-label">温度下限</text>
+      <view class="form-input-group">
+        <input class="form-input" type="digit" value="{{thresholds.temp_min}}" bindinput="onTempMinInput" />
+        <text class="form-unit">°C</text>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">温度上限</text>
+      <view class="form-input-group">
+        <input class="form-input" type="digit" value="{{thresholds.temp_max}}" bindinput="onTempMaxInput" />
+        <text class="form-unit">°C</text>
+      </view>
+    </view>
+    <view class="form-hint">当温度超出此范围时触发报警，自动开窗45°</view>
+  </view>
+  
+  <view class="form-section">
+    <view class="form-title">湿度阈值</view>
+    <view class="form-item">
+      <text class="form-label">湿度下限</text>
+      <view class="form-input-group">
+        <input class="form-input" type="digit" value="{{thresholds.humidity_min}}" bindinput="onHumidityMinInput" />
+        <text class="form-unit">%</text>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">湿度上限</text>
+      <view class="form-input-group">
+        <input class="form-input" type="digit" value="{{thresholds.humidity_max}}" bindinput="onHumidityMaxInput" />
+        <text class="form-unit">%</text>
+      </view>
+    </view>
+    <view class="form-hint">当湿度超出此范围时触发报警，自动开窗45°</view>
+  </view>
+  
+  <view class="form-section">
+    <view class="form-title">火焰检测</view>
+    <view class="form-item">
+      <text class="form-label">火焰检测</text>
+      <switch class="form-switch" checked="{{thresholds.flame_enabled}}" bindchange="onFlameSwitchChange" />
+    </view>
+    <view class="form-hint">启用后，检测到火焰时触发报警，自动开窗90°</view>
+  </view>
+  
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="saveThresholds">保存设置</button>
+  </view>
+</view>

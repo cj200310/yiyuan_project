@@ -1,0 +1,205 @@
+/* 告警规则页面样式 - 医院环境主题 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f4f8 0%, #f5fafc 100%);
+  padding: 24rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  padding: 40rpx;
+  border-radius: 24rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 10rpx 32rpx rgba(30, 136, 229, 0.3);
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+}
+
+.filter-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 16rpx;
+}
+
+.filter-tab {
+  flex: 1;
+  padding: 24rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #546E7A;
+  border-radius: 16rpx;
+  background: #F5F7FA;
+  transition: all 0.3s ease;
+}
+
+.filter-tab.active {
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  color: #fff;
+}
+
+.rules-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.empty {
+  text-align: center;
+  padding: 80rpx;
+  color: #90A4AE;
+  font-size: 30rpx;
+}
+
+.rules-list {
+  margin-top: 16rpx;
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx;
+  border-bottom: 2rpx solid #F5F7FA;
+  transition: background 0.2s ease;
+}
+
+.rule-item:active {
+  background: #F8FAFC;
+}
+
+.rule-item:last-child {
+  border-bottom: none;
+}
+
+.rule-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.rule-icon-wrap {
+  display: none;
+}
+
+.rule-icon {
+  font-size: 28rpx;
+}
+
+.rule-details {
+  flex: 1;
+}
+
+.rule-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin-bottom: 10rpx;
+}
+
+.rule-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #546E7A;
+  margin-bottom: 8rpx;
+}
+
+.rule-threshold {
+  display: block;
+  font-size: 26rpx;
+  color: #1E88E5;
+  font-weight: 500;
+}
+
+.rule-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12rpx;
+}
+
+.status-badge {
+  font-size: 24rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 24rpx;
+  font-weight: 500;
+}
+
+.status-badge.enabled {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  color: #2E7D32;
+}
+
+.status-badge.disabled {
+  background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+  color: #C62828;
+}
+
+.rule-switch {
+  transform: scale(1.1);
+}
+
+.info-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.info-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin-bottom: 20rpx;
+  position: relative;
+  padding-left: 16rpx;
+}
+
+.info-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 24rpx;
+  background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+  border-radius: 3rpx;
+}
+
+.info-content {
+  padding-left: 16rpx;
+}
+
+.info-text {
+  display: block;
+  font-size: 28rpx;
+  color: #546E7A;
+  margin-bottom: 16rpx;
+}
+
+.info-points {
+  padding-left: 24rpx;
+}
+
+.info-point {
+  display: block;
+  font-size: 28rpx;
+  color: #546E7A;
+  margin-bottom: 12rpx;
+}

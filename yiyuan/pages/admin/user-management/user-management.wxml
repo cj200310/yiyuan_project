@@ -1,0 +1,130 @@
+<!--user-management.wxml-->
+<view class="container">
+  <text class="page-title">用户账号管理</text>
+  
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索用户" bindinput="bindSearchInput" />
+    <button class="add-btn" bindtap="showAddUserModal">+ 新增</button>
+  </view>
+  
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <view class="user-item" wx:for="{{users}}" wx:key="id">
+      <view class="user-content" bindtap="showEditUserModal" data-user-id="{{item.id}}">
+        <view class="user-info">
+          <text class="user-account">{{item.account}}</text>
+          <text class="user-nickname">{{item.nickname}}</text>
+        </view>
+        <view class="user-details">
+          <text class="user-department">{{item.department_name || '未绑定科室'}}</text>
+          <text class="user-role">{{item.role === 'admin' ? '管理员' : '普通用户'}}</text>
+        </view>
+        <view class="arrow">
+          <text>＞</text>
+        </view>
+      </view>
+      <view class="user-actions">
+        <button class="delete-btn" bindtap="showDeleteConfirm" data-user-id="{{item.id}}" data-user-account="{{item.account}}">删除</button>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{users.length === 0}}" class="empty">
+      <text>暂无用户</text>
+    </view>
+  </view>
+  
+  <!-- 新增用户弹窗 -->
+  <view wx:if="{{showAddModal}}" class="modal">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">新增用户</text>
+        <text class="close-btn" bindtap="closeAddUserModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">账号</text>
+          <input class="input" placeholder="请输入账号" value="{{newUser.account}}" bindinput="bindNewUserInput" data-field="account" />
+        </view>
+        <view class="form-item">
+          <text class="label">密码</text>
+          <input class="input" type="password" placeholder="请输入密码" value="{{newUser.password}}" bindinput="bindNewUserInput" data-field="password" />
+        </view>
+        <view class="form-item">
+          <text class="label">昵称</text>
+          <input class="input" placeholder="请输入昵称" value="{{newUser.nickname}}" bindinput="bindNewUserInput" data-field="nickname" />
+        </view>
+        <view class="form-item">
+          <text class="label">所属科室</text>
+          <picker class="picker" range="{{departments}}" range-key="name" value="{{newUser.departmentIndex}}" bindchange="bindNewUserDepartmentChange">
+            <view class="picker-text">{{newUser.departmentName || '请选择科室'}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="label">角色</text>
+          <picker class="picker" range="{{['普通用户', '管理员']}}" value="{{newUser.roleIndex}}" bindchange="bindNewUserRoleChange">
+            <view class="picker-text">{{newUser.role === 'user' ? '普通用户' : '管理员'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeAddUserModal">取消</button>
+        <button class="confirm-btn" bindtap="addUser">确定</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 编辑用户弹窗 -->
+  <view wx:if="{{showEditModal}}" class="modal">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">编辑用户</text>
+        <text class="close-btn" bindtap="closeEditUserModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">账号</text>
+          <text class="read-only">{{editUser.account}}</text>
+        </view>
+        <view class="form-item">
+          <text class="label">昵称</text>
+          <input class="input" placeholder="请输入昵称" value="{{editUser.nickname}}" bindinput="bindEditUserInput" data-field="nickname" />
+        </view>
+        <view class="form-item">
+          <text class="label">所属科室</text>
+          <picker class="picker" range="{{departments}}" range-key="name" value="{{editUser.departmentIndex}}" bindchange="bindEditUserDepartmentChange">
+            <view class="picker-text">{{editUser.departmentName || '请选择科室'}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="label">角色</text>
+          <picker class="picker" range="{{['普通用户', '管理员']}}" value="{{editUser.roleIndex}}" bindchange="bindEditUserRoleChange">
+            <view class="picker-text">{{editUser.role === 'user' ? '普通用户' : '管理员'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeEditUserModal">取消</button>
+        <button class="confirm-btn" bindtap="updateUser">确定</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 删除确认弹窗 -->
+  <view wx:if="{{showDeleteModal}}" class="modal">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">删除用户</text>
+        <text class="close-btn" bindtap="closeDeleteConfirm">×</text>
+      </view>
+      <view class="modal-body">
+        <text class="delete-message">确定要删除用户 <text class="delete-account">{{deleteUserAccount}}</text> 吗？</text>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeDeleteConfirm">取消</button>
+        <button class="delete-confirm-btn" bindtap="deleteUser">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,110 @@
+/* 告警阈值页面样式 - 医院环境主题 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f4f8 0%, #f5fafc 100%);
+  padding: 24rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  padding: 40rpx;
+  border-radius: 24rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 10rpx 32rpx rgba(30, 136, 229, 0.3);
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+}
+
+.form-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.form-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #F5F7FA;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 30rpx;
+  color: #546E7A;
+}
+
+.form-input-group {
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  width: 160rpx;
+  height: 80rpx;
+  padding: 0 24rpx;
+  border: 2rpx solid #ECEFF1;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  text-align: right;
+  background: #F8FAFC;
+}
+
+.form-unit {
+  margin-left: 12rpx;
+  font-size: 28rpx;
+  color: #546E7A;
+}
+
+.form-switch {
+  transform: scale(1.2);
+}
+
+.form-hint {
+  font-size: 26rpx;
+  color: #90A4AE;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx dashed #ECEFF1;
+}
+
+.submit-section {
+  padding: 32rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 16rpx;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(30, 136, 229, 0.3);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}

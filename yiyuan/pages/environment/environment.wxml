@@ -1,0 +1,77 @@
+<!--environment.wxml-->
+<view class="container">
+  <text class="page-title">环境数据</text>
+  
+  <!-- 设备选择 -->
+  <view class="device-selector">
+    <picker bindchange="bindDeviceChange" value="{{deviceIndex}}" range="{{devices}}" range-key="name">
+      <view class="picker">
+        {{selectedDevice ? selectedDevice.name : '请选择设备'}}
+      </view>
+    </picker>
+  </view>
+  
+  <!-- 实时数据 -->
+  <view class="realtime-data" wx:if="{{selectedDevice}}">
+    <text class="section-title">实时数据</text>
+    <view class="data-cards">
+      <view class="data-card">
+        <text class="data-label">温度</text>
+        <text class="data-value">{{latestData.temperature || '--'}}℃</text>
+      </view>
+      <view class="data-card">
+        <text class="data-label">湿度</text>
+        <text class="data-value">{{latestData.humidity || '--'}}%</text>
+      </view>
+      <view class="data-card">
+        <text class="data-label">CO浓度</text>
+        <text class="data-value">{{latestData.co_concentration || '--'}}</text>
+      </view>
+      <view class="data-card">
+        <text class="data-label">光照</text>
+        <text class="data-value">{{latestData.light_intensity || '--'}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 数据统计 -->
+  <view class="stats" wx:if="{{selectedDevice}}">
+    <text class="section-title">近24小时统计</text>
+    <view class="stats-content">
+      <view class="stat-item">
+        <text class="stat-label">温度范围</text>
+        <text class="stat-value">{{stats.temperature.min || '--'}}℃ ~ {{stats.temperature.max || '--'}}℃</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">湿度范围</text>
+        <text class="stat-value">{{stats.humidity.min || '--'}}% ~ {{stats.humidity.max || '--'}}%</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">平均CO浓度</text>
+        <text class="stat-value">{{stats.co_concentration.avg || '--'}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 历史数据 -->
+  <view class="history-data" wx:if="{{selectedDevice}}">
+    <text class="section-title">历史数据</text>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{historyData}}" wx:key="id">
+        <view class="history-info">
+          <text class="history-time">{{item.timestamp}}</text>
+        </view>
+        <view class="history-details">
+          <text class="detail-item">温度：{{item.temperature || '--'}}℃</text>
+          <text class="detail-item">湿度：{{item.humidity || '--'}}%</text>
+          <text class="detail-item">CO：{{item.co_concentration || '--'}}</text>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view wx:if="{{historyData.length === 0}}" class="empty">
+        <text>暂无历史数据</text>
+      </view>
+    </view>
+  </view>
+</view>

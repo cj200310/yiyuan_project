@@ -1,0 +1,117 @@
+<view class="container">
+  <view class="header">
+    <text class="title">设备信息管理</text>
+  </view>
+  
+  <!-- 搜索筛选区 -->
+  <view class="search-section">
+    <view class="search-bar">
+      <input class="search-input" placeholder="搜索设备编号或名称" value="{{searchKeyword}}" bindinput="onSearchInput" />
+      <view class="search-btn" bindtap="onSearch">
+        <text>搜索</text>
+      </view>
+    </view>
+    <view class="filter-bar">
+      <view class="filter-item {{filterStatus === '' ? 'active' : ''}}" bindtap="onFilterTap" data-status="">全部</view>
+      <view class="filter-item {{filterStatus === 'online' ? 'active' : ''}}" bindtap="onFilterTap" data-status="online">在线</view>
+      <view class="filter-item {{filterStatus === 'offline' ? 'active' : ''}}" bindtap="onFilterTap" data-status="offline">离线</view>
+    </view>
+  </view>
+  
+  <!-- 操作按钮区 -->
+  <view class="action-section">
+    <button class="add-btn" bindtap="showAddModal">添加设备</button>
+  </view>
+  
+  <!-- 设备列表 -->
+  <view class="device-list">
+    <view wx:for="{{filteredDevices || devices}}" wx:key="id" class="device-item">
+      <view class="device-info">
+        <view class="device-header">
+          <text class="device-id">{{item.device_id}}</text>
+          <view class="status-badge {{item.status === 'online' ? 'online' : 'offline'}}">
+            {{item.status === 'online' ? '在线' : '离线'}}
+          </view>
+        </view>
+        <text class="device-name">{{item.name}}</text>
+        <view class="device-detail">
+          <text class="detail-item">科室：{{item.department_name || '未分配'}}</text>
+          <text class="detail-item">IP：{{item.ip_address || '-'}}</text>
+          <text class="detail-item">端口：{{item.port || '-'}}</text>
+        </view>
+      </view>
+      <view class="device-actions">
+        <view class="action-btn edit" bindtap="showEditModal" data-device="{{item}}">
+          <text>编辑</text>
+        </view>
+        <view class="action-btn delete" bindtap="showDeleteConfirm" data-device-id="{{item.id}}">
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{devices.length === 0}}" class="empty-state">
+      <text>暂无设备</text>
+    </view>
+  </view>
+  
+  <!-- 添加/编辑弹窗 -->
+  <view wx:if="{{showModal}}" class="modal-mask" bindtap="hideModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">{{isEdit ? '编辑设备' : '添加设备'}}</text>
+        <view class="modal-close" bindtap="hideModal">
+          <text>×</text>
+        </view>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">设备编号</text>
+          <input class="form-input" placeholder="如：DEV001" value="{{formData.device_id}}" bindinput="onFormInput" data-field="device_id" />
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">设备名称</text>
+          <input class="form-input" placeholder="如：内科病房1号窗" value="{{formData.name}}" bindinput="onFormInput" data-field="name" />
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">所属科室</text>
+          <picker class="form-picker" range="{{departments}}" range-key="name" value="{{formData.department_index}}" bindchange="onDepartmentChange">
+            <view class="picker-text">{{formData.department_name || '请选择科室'}}</view>
+          </picker>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">IP地址</text>
+          <input class="form-input" placeholder="如：192.168.1.101" value="{{formData.ip_address}}" bindinput="onFormInput" data-field="ip_address" />
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">端口</text>
+          <input class="form-input" type="digit" placeholder="如：8080" value="{{formData.port}}" bindinput="onFormInput" data-field="port" />
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="hideModal">取消</button>
+        <button class="modal-btn confirm" bindtap="saveDevice">保存</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 删除确认弹窗 -->
+  <view wx:if="{{showDeleteModal}}" class="modal-mask" bindtap="hideDeleteModal">
+    <view class="modal-content delete-modal" catchtap="stopPropagation">
+      <view class="delete-icon">⚠️</view>
+      <text class="delete-title">确认删除</text>
+      <text class="delete-desc">确定要删除该设备吗？此操作不可恢复。</text>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="hideDeleteModal">取消</button>
+        <button class="modal-btn confirm delete" bindtap="confirmDelete">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

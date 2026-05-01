@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="header">
+    <text class="title">自动开窗规则</text>
+  </view>
+  
+  <view class="rule-section">
+    <view class="rule-title">
+      <text class="icon">⚙️</text>
+      <text>规则设置</text>
+    </view>
+    
+    <view class="rule-card">
+      <view class="rule-header">
+        <text class="rule-icon co">⚠️</text>
+        <view class="rule-info">
+          <text class="rule-name">CO浓度超标</text>
+          <text class="rule-desc">当CO浓度超过阈值时触发</text>
+        </view>
+        <switch class="rule-switch" checked="{{rules.co_enabled}}" bindchange="onCoSwitchChange" />
+      </view>
+      <view class="rule-config">
+        <text class="config-label">开窗角度</text>
+        <view class="angle-selector">
+          <button class="angle-btn {{rules.co_angle === 45 ? 'active' : ''}}" bindtap="setCoAngle" data-angle="45">45°</button>
+          <button class="angle-btn {{rules.co_angle === 90 ? 'active' : ''}}" bindtap="setCoAngle" data-angle="90">90°</button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="rule-card">
+      <view class="rule-header">
+        <text class="rule-icon temp">💧</text>
+        <view class="rule-info">
+          <text class="rule-name">温湿度异常</text>
+          <text class="rule-desc">当温度或湿度超出阈值时触发</text>
+        </view>
+        <switch class="rule-switch" checked="{{rules.temp_humi_enabled}}" bindchange="onTempHumiSwitchChange" />
+      </view>
+      <view class="rule-config">
+        <text class="config-label">开窗角度</text>
+        <view class="angle-selector">
+          <button class="angle-btn {{rules.temp_humi_angle === 45 ? 'active' : ''}}" bindtap="setTempHumiAngle" data-angle="45">45°</button>
+          <button class="angle-btn {{rules.temp_humi_angle === 90 ? 'active' : ''}}" bindtap="setTempHumiAngle" data-angle="90">90°</button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="rule-card">
+      <view class="rule-header">
+        <text class="rule-icon flame">🔥</text>
+        <view class="rule-info">
+          <text class="rule-name">火焰检测</text>
+          <text class="rule-desc">当检测到火焰时触发</text>
+        </view>
+        <switch class="rule-switch" checked="{{rules.flame_enabled}}" bindchange="onFlameSwitchChange" />
+      </view>
+      <view class="rule-config">
+        <text class="config-label">开窗角度</text>
+        <view class="angle-selector">
+          <button class="angle-btn {{rules.flame_angle === 45 ? 'active' : ''}}" bindtap="setFlameAngle" data-angle="45">45°</button>
+          <button class="angle-btn {{rules.flame_angle === 90 ? 'active' : ''}}" bindtap="setFlameAngle" data-angle="90">90°</button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="info-section">
+    <text class="info-title">💡 规则说明</text>
+    <view class="info-list">
+      <text class="info-item">• 自动开窗规则基于环境传感器数据自动触发</text>
+      <text class="info-item">• 只有在报警触发时才会自动开窗</text>
+      <text class="info-item">• 自动开窗后会记录到数据库中</text>
+      <text class="info-item">• 用户可以通过远程控制手动关闭窗户</text>
+    </view>
+  </view>
+  
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="saveRules">保存规则</button>
+  </view>
+</view>

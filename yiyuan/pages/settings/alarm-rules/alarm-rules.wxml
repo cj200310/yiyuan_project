@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="header">
+    <text class="title">报警规则管理</text>
+  </view>
+  
+  <view class="filter-section">
+    <view class="filter-tabs">
+      <view class="filter-tab {{filterType === 'all' ? 'active' : ''}}" bindtap="setFilter" data-type="all">全部</view>
+      <view class="filter-tab {{filterType === 'active' ? 'active' : ''}}" bindtap="setFilter" data-type="active">已启用</view>
+      <view class="filter-tab {{filterType === 'disabled' ? 'active' : ''}}" bindtap="setFilter" data-type="disabled">已禁用</view>
+    </view>
+  </view>
+  
+  <view class="rules-section">
+    <view wx:if="{{rules.length === 0}}" class="empty">
+      <text>暂无报警规则</text>
+    </view>
+    
+    <view wx:else class="rules-list">
+      <view wx:for="{{rules}}" wx:key="id" wx:for-item="rule" class="rule-item">
+        <view class="rule-content">
+          <view class="rule-icon-wrap">
+            <text class="rule-icon">{{getIcon(rule.type)}}</text>
+          </view>
+          <view class="rule-details">
+            <text class="rule-name">{{getRuleName(rule.type)}}</text>
+            <text class="rule-desc">{{rule.description}}</text>
+            <text class="rule-threshold">阈值: {{rule.threshold}}</text>
+          </view>
+        </view>
+        <view class="rule-status">
+          <view class="status-badge {{rule.enabled ? 'enabled' : 'disabled'}}">
+            {{rule.enabled ? '已启用' : '已禁用'}}
+          </view>
+          <switch class="rule-switch" checked="{{rule.enabled}}" bindchange="toggleRule" data-id="{{rule.id}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="info-section">
+    <text class="info-title">📋 报警规则说明</text>
+    <view class="info-content">
+      <text class="info-text">报警规则用于检测环境异常并触发报警。当检测到异常时，系统会：</text>
+      <view class="info-points">
+        <text class="info-point">• 触发蜂鸣器报警</text>
+        <text class="info-point">• 记录报警信息到数据库</text>
+        <text class="info-point">• 根据自动开窗规则执行开窗操作</text>
+      </view>
+    </view>
+  </view>
+</view>

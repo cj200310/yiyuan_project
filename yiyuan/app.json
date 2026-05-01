@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/devices/devices",
+    "pages/devices/detail/detail",
+    "pages/auto-window/auto-window",
+    "pages/environment/environment",
+    "pages/alerts/alerts",
+    "pages/settings/settings",
+    "pages/settings/alarm-threshold/alarm-threshold",
+    "pages/settings/auto-window-rule/auto-window-rule",
+    "pages/settings/alarm-rules/alarm-rules",
+    "pages/admin/admin",
+    "pages/admin/user-management/user-management",
+    "pages/admin/department-management/department-management",
+    "pages/admin/device-management/device-management",
+    "pages/admin/device-status/device-status",
+    "pages/admin/environment-prediction/environment-prediction",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "医院环境数据采集与智能分析系统",
+    "navigationBarBackgroundColor": "#4A90E2"
+  },
+  "tabBar": {
+    "color": "#666",
+    "selectedColor": "#4A90E2",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/devices/devices",
+        "text": "设备"
+      },
+      {
+        "pagePath": "pages/alerts/alerts",
+        "text": "报警"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

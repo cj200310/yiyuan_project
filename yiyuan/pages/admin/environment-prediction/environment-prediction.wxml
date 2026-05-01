@@ -1,0 +1,165 @@
+<view class="container">
+
+  <view class="status-card" wx:if="{{modelStatus == 'trained'}}">
+    <view class="status-icon trained"></view>
+    <view class="status-content">
+      <text class="status-title">模型已训练</text>
+      <text class="status-desc">可进行环境预测</text>
+    </view>
+  </view>
+  <view class="status-card" wx:elif="{{modelStatus == 'training'}}">
+    <view class="status-icon training"></view>
+    <view class="status-content">
+      <text class="status-title">训练中...</text>
+      <text class="status-desc">请稍候</text>
+    </view>
+  </view>
+  <view class="status-card" wx:else>
+    <view class="status-icon untrained"></view>
+    <view class="status-content">
+      <text class="status-title">模型未训练</text>
+      <text class="status-desc">请先训练模型</text>
+    </view>
+  </view>
+
+  <view class="form-card">
+    <view class="form-header">
+      <text class="form-title">预测设置</text>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">选择设备</text>
+      <picker mode="selector" range="{{deviceList}}" range-key="name" bindchange="onDeviceChange">
+        <view class="form-picker">
+          <text class="picker-text">{{selectedDevice ? selectedDevice.name : '请选择设备'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">预测时长</text>
+      <picker mode="selector" range="{{stepOptions}}" bindchange="onStepChange">
+        <view class="form-picker">
+          <text class="picker-text">{{selectedSteps}} 小时</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="button-group">
+    <button class="btn btn-primary" bindtap="trainModel" wx:if="{{modelStatus != 'training'}}">
+      {{modelStatus == 'trained' ? '重新训练模型' : '训练模型'}}
+    </button>
+    <view class="loading-spinner" wx:else>
+      <view class="spinner"></view>
+      <text>训练中...</text>
+    </view>
+  </view>
+
+  <view class="button-group">
+    <button class="btn btn-secondary" bindtap="predict" disabled="{{modelStatus != 'trained'}}">
+      开始预测
+    </button>
+  </view>
+
+  <view class="result-section" wx:if="{{showResult}}">
+    <view class="chart-card">
+      <view class="chart-header">
+        <text class="chart-title">温度趋势预测</text>
+        <text class="chart-unit">℃</text>
+      </view>
+      <view class="chart-body">
+        <view class="chart-y-axis">
+          <text class="y-label" wx:for="{{tempYLabels}}" wx:key="index">{{item}}℃</text>
+        </view>
+        <view class="chart-main">
+          <view class="chart-grid">
+            <view class="grid-line" wx:for="{{gridLines}}" wx:key="index"></view>
+          </view>
+          <view class="chart-line-container">
+            <view 
+              class="chart-point temp-point" 
+              wx:for="{{tempPoints}}" 
+              wx:key="index"
+              style="left: {{item.x}}%; top: {{item.y}}%;"
+            ></view>
+            <svg class="line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polyline 
+                points="{{tempLinePoints}}" 
+                fill="none" 
+                stroke="#FF6B6B" 
+                stroke-width="0.5"
+              />
+            </svg>
+          </view>
+          <view class="chart-labels">
+            <text class="chart-label" wx:for="{{chartLabels}}" wx:key="index">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="chart-card">
+      <view class="chart-header">
+        <text class="chart-title">湿度趋势预测</text>
+        <text class="chart-unit">%</text>
+      </view>
+      <view class="chart-body">
+        <view class="chart-y-axis">
+          <text class="y-label" wx:for="{{humiYLabels}}" wx:key="index">{{item}}%</text>
+        </view>
+        <view class="chart-main">
+          <view class="chart-grid">
+            <view class="grid-line" wx:for="{{gridLines}}" wx:key="index"></view>
+          </view>
+          <view class="chart-line-container">
+            <view 
+              class="chart-point humi-point" 
+              wx:for="{{humiPoints}}" 
+              wx:key="index"
+              style="left: {{item.x}}%; top: {{item.y}}%;"
+            ></view>
+            <svg class="line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polyline 
+                points="{{humiLinePoints}}" 
+                fill="none" 
+                stroke="#4ECDC4" 
+                stroke-width="0.5"
+              />
+            </svg>
+          </view>
+          <view class="chart-labels">
+            <text class="chart-label" wx:for="{{chartLabels}}" wx:key="index">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="data-card">
+      <view class="data-header">
+        <text class="data-title">详细预测数据</text>
+      </view>
+      <scroll-view scroll-y class="data-scroll">
+        <view class="data-item" wx:for="{{predictions}}" wx:key="index">
+          <view class="item-header">
+            <text class="item-time">{{item.time}}</text>
+          </view>
+          <view class="item-body">
+            <view class="item-row">
+              <view class="item-value temp">
+                <text class="value-label">温度</text>
+                <text class="value-num">{{item.temp}}℃</text>
+              </view>
+              <view class="item-value humi">
+                <text class="value-label">湿度</text>
+                <text class="value-num">{{item.humi}}%</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,105 @@
+<!--department-management.wxml-->
+<view class="container">
+  <text class="page-title">科室信息管理</text>
+  
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索科室" bindinput="bindSearchInput" />
+    <button class="add-btn" bindtap="showAddModal">+ 新增</button>
+  </view>
+  
+  <!-- 科室列表 -->
+  <view class="department-list">
+    <view class="department-item" wx:for="{{departments}}" wx:key="id" bindtap="showEditModal" data-department-id="{{item.id}}">
+      <view class="department-content">
+        <view class="department-info">
+          <text class="department-name">{{item.name}}</text>
+          <text class="department-type">{{item.type === 'ward' ? '病房' : '非病房'}}</text>
+        </view>
+        <view class="department-time">
+          <text>{{item.created_at}}</text>
+        </view>
+        <view class="arrow">
+          <text>＞</text>
+        </view>
+      </view>
+      <view class="department-actions">
+        <button class="delete-btn" catchtap="showDeleteConfirm" data-department-id="{{item.id}}" data-department-name="{{item.name}}">删除</button>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{departments.length === 0}}" class="empty">
+      <text>暂无科室</text>
+    </view>
+  </view>
+  
+  <!-- 新增科室弹窗 -->
+  <view wx:if="{{showAddModal}}" class="modal">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">新增科室</text>
+        <text class="close-btn" bindtap="closeAddModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">科室名称</text>
+          <input class="input" placeholder="请输入科室名称" value="{{newDepartment.name}}" bindinput="bindNewDepartmentInput" data-field="name" />
+        </view>
+        <view class="form-item">
+          <text class="label">科室类型</text>
+          <picker class="picker" range="{{['病房', '非病房']}}" value="{{newDepartment.typeIndex}}" bindchange="bindNewDepartmentTypeChange">
+            <view class="picker-text">{{newDepartment.type === 'ward' ? '病房' : '非病房'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeAddModal">取消</button>
+        <button class="confirm-btn" bindtap="addDepartment">确定</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 编辑科室弹窗 -->
+  <view wx:if="{{showEditModal}}" class="modal">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">编辑科室</text>
+        <text class="close-btn" bindtap="closeEditModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">科室名称</text>
+          <input class="input" placeholder="请输入科室名称" value="{{editDepartment.name}}" bindinput="bindEditDepartmentInput" data-field="name" />
+        </view>
+        <view class="form-item">
+          <text class="label">科室类型</text>
+          <picker class="picker" range="{{['病房', '非病房']}}" value="{{editDepartment.typeIndex}}" bindchange="bindEditDepartmentTypeChange">
+            <view class="picker-text">{{editDepartment.type === 'ward' ? '病房' : '非病房'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeEditModal">取消</button>
+        <button class="confirm-btn" bindtap="updateDepartment">确定</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 删除确认弹窗 -->
+  <view wx:if="{{showDeleteModal}}" class="modal">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">删除科室</text>
+        <text class="close-btn" bindtap="closeDeleteConfirm">×</text>
+      </view>
+      <view class="modal-body">
+        <text class="delete-message">确定要删除科室 <text class="delete-name">{{deleteDepartmentName}}</text> 吗？</text>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeDeleteConfirm">取消</button>
+        <button class="delete-confirm-btn" bindtap="deleteDepartment">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

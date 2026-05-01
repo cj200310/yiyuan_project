@@ -1,0 +1,284 @@
+/* 用户管理页面样式 - 医院环境主题 */
+
+.container {
+  padding: 24rpx;
+  background: linear-gradient(180deg, #e8f4f8 0%, #f5fafc 100%);
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin: 24rpx 0 32rpx 0;
+  position: relative;
+  padding-left: 16rpx;
+}
+
+.page-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+  border-radius: 3rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.search-input {
+  flex: 1;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  border: 2rpx solid #ECEFF1;
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 12rpx;
+  padding: 0 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(30, 136, 229, 0.3);
+}
+
+/* 用户列表 */
+.user-list {
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.user-item {
+  border-bottom: 2rpx solid #F5F7FA;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+
+.user-content {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
+  transition: background 0.2s ease;
+}
+
+.user-content:active {
+  background: #F8FAFC;
+}
+
+.user-info {
+  flex: 1;
+  margin-right: 24rpx;
+}
+
+.user-account {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.user-nickname {
+  font-size: 26rpx;
+  color: #546E7A;
+}
+
+.user-details {
+  text-align: right;
+  margin-right: 24rpx;
+}
+
+.user-department {
+  font-size: 26rpx;
+  color: #546E7A;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.user-role {
+  font-size: 24rpx;
+  color: #90A4AE;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #90A4AE;
+}
+
+.user-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 28rpx 28rpx 28rpx;
+  gap: 16rpx;
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
+  color: #fff;
+  font-size: 26rpx;
+  padding: 14rpx 24rpx;
+  border-radius: 12rpx;
+}
+
+.delete-message {
+  font-size: 28rpx;
+  color: #1A237E;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.delete-account {
+  font-weight: bold;
+  color: #C62828;
+}
+
+.delete-confirm-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 28rpx;
+  border-radius: 0 0 16rpx 0;
+}
+
+/* 空状态 */
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+  color: #90A4AE;
+  font-size: 30rpx;
+}
+
+/* 弹窗 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 24rpx;
+  width: 90%;
+  max-width: 550rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 2rpx solid #F5F7FA;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #1A237E;
+}
+
+.close-btn {
+  font-size: 40rpx;
+  color: #90A4AE;
+}
+
+.modal-body {
+  padding: 32rpx;
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #546E7A;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.input {
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  border: 2rpx solid #ECEFF1;
+}
+
+.read-only {
+  background: #F5F7FA;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  border: 2rpx solid #ECEFF1;
+  color: #78909C;
+}
+
+.picker {
+  background: #F8FAFC;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  border: 2rpx solid #ECEFF1;
+}
+
+.picker-text {
+  color: #546E7A;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 2rpx solid #F5F7FA;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: #F5F7FA;
+  color: #546E7A;
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 28rpx;
+  border-radius: 0 0 0 16rpx;
+}
+
+.confirm-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 28rpx;
+  border-radius: 0 0 16rpx 0;
+}

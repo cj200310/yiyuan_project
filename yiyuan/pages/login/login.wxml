@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="logo">
+    <image class="logo-icon" src="/images/images1.png"></image>
+    <text class="title">医院环境数据采集与智能分析系统</text>
+  </view>
+  
+  <view class="login-form">
+    <view class="form-item">
+      <text class="label">账号</text>
+      <input class="input" type="text" placeholder="请输入账号" bindinput="bindAccountInput" value="{{account}}" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input class="input input-password" type="password" placeholder="请输入密码" bindinput="bindPasswordInput" value="{{password}}" />
+    </view>
+    
+    <view class="form-item" wx:if="{{account !== 'admin'}}">
+      <text class="label">所属科室</text>
+      <picker class="picker" range="{{departments}}" range-key="name" value="{{departmentIndex}}" bindchange="bindDepartmentChange">
+        <view class="picker-text">{{selectedDepartment || '请选择科室'}}</view>
+      </picker>
+    </view>
+    
+    <button class="login-btn" bindtap="handleLogin" disabled="{{!account || !password || (account !== 'admin' && !selectedDepartment)}}">
+      登录
+    </button>
+  </view>
+  
+  <view class="footer">
+    <text class="footer-text">© 2026 STM32+云平台的医院环境数据采集与智能分析系统</text>
+  </view>
+</view>

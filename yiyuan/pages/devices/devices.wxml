@@ -1,0 +1,32 @@
+<!--devices.wxml-->
+<view class="container">
+  <text class="page-title">设备管理</text>
+
+  <!-- 设备列表 -->
+  <view class="device-list">
+    <view class="device-item" wx:for="{{devices}}" wx:key="id">
+      <view class="device-info">
+        <text class="device-name">{{item.name}}</text>
+        <text class="device-id">设备编号：{{item.device_id}}</text>
+        <view class="status-badge {{item.status === 'online' ? 'online' : 'offline'}}">
+          {{item.status === 'online' ? '在线' : '离线'}}
+        </view>
+      </view>
+      <view class="device-action-row">
+        <button class="action-btn manual-btn" bindtap="goToDeviceDetail" data-device-id="{{item.id}}">
+          手动开窗
+        </button>
+      </view>
+      <view class="device-action-row">
+        <button class="action-btn auto-btn" bindtap="autoOpenWindow" data-device-id="{{item.id}}">
+          自动开窗
+        </button>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{devices.length === 0}}" class="empty">
+      <text>暂无设备</text>
+    </view>
+  </view>
+</view>

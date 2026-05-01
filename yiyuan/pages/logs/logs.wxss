@@ -1,0 +1,107 @@
+/* 日志页面样式 - 医院环境主题 */
+
+page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f4f8 0%, #f5fafc 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  padding: 24rpx;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin: 24rpx 0 32rpx 0;
+  position: relative;
+  padding-left: 16rpx;
+}
+
+.page-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+  border-radius: 3rpx;
+}
+
+.log-list {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.log-item {
+  padding: 24rpx;
+  border-bottom: 2rpx solid #F5F7FA;
+  transition: background 0.2s ease;
+}
+
+.log-item:active {
+  background: #F8FAFC;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.log-type {
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.log-type.info {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  color: #1565C0;
+}
+
+.log-type.warning {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  color: #EF6C00;
+}
+
+.log-type.error {
+  background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+  color: #C62828;
+}
+
+.log-time {
+  font-size: 24rpx;
+  color: #90A4AE;
+}
+
+.log-message {
+  font-size: 28rpx;
+  color: #546E7A;
+  line-height: 1.5;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #90A4AE;
+  font-size: 30rpx;
+}

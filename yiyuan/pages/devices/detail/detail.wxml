@@ -1,0 +1,112 @@
+<!--detail.wxml-->
+<view class="container">
+  <!-- 设备基本信息 -->
+  <view class="device-info">
+    <text class="device-name">{{device.name}}</text>
+    <text class="device-id">设备编号：{{device.device_id}}</text>
+    <view class="status-badge {{device.status === 'online' ? 'online' : 'offline'}}">
+      {{device.status === 'online' ? '在线' : '离线'}}
+    </view>
+  </view>
+  
+  <!-- 窗户可视化 -->
+  <view class="section window-preview">
+    <text class="section-title">窗户状态</text>
+    <view class="window-container">
+      <view class="window-icon">
+        <view class="window-frame">
+          <view class="window-sash" style="transform: rotateY({{angle}}deg);">
+            <view class="window-glass"></view>
+            <view class="window-sash-frame"></view>
+            <view class="window-crossbar horizontal"></view>
+            <view class="window-crossbar vertical"></view>
+          </view>
+        </view>
+        <view class="window-angle-badge">{{angle}}°</view>
+      </view>
+      <view class="window-status-text">
+        <text class="status-label">当前角度</text>
+        <text class="status-value">{{angle}}°</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 环境数据 -->
+  <view class="section">
+    <text class="section-title">环境数据</text>
+    <view class="env-data">
+      <view class="data-item">
+        <text class="data-label">温度</text>
+        <text class="data-value">{{latestEnvData.temperature || '--'}}℃</text>
+      </view>
+      <view class="data-item">
+        <text class="data-label">湿度</text>
+        <text class="data-value">{{latestEnvData.humidity || '--'}}%</text>
+      </view>
+      <view class="data-item">
+        <text class="data-label">CO浓度</text>
+        <text class="data-value">{{latestEnvData.co_concentration || '--'}}</text>
+      </view>
+      <view class="data-item">
+        <text class="data-label">光照</text>
+        <text class="data-value">{{latestEnvData.light_intensity || '--'}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 角度选择 -->
+  <view class="section">
+    <text class="section-title">开窗角度设置</text>
+    <view class="angle-options">
+      <view 
+        wx:for="{{angleOptions}}" 
+        wx:key="value"
+        class="angle-option {{angle === item.value ? 'active' : ''}}"
+        bindtap="selectAngle"
+        data-angle="{{item.value}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+  
+  <!-- 手动开窗次数 -->
+  <view class="section">
+    <text class="section-title">手动开窗次数</text>
+    <view class="count-display">
+      <text class="count-num">{{manualCount}}</text>
+      <text class="count-unit">次</text>
+    </view>
+  </view>
+  
+  <!-- 开窗控制 -->
+  <view class="section">
+    <text class="section-title">开窗控制</text>
+    <view class="control-buttons">
+      <button class="control-btn open-btn" bindtap="openWindow">开窗 {{angle}}°</button>
+      <button class="control-btn close-btn" bindtap="closeWindow">关窗</button>
+    </view>
+  </view>
+  
+  <!-- 开窗记录 -->
+  <view class="section">
+    <text class="section-title">最近开窗记录</text>
+    <view class="operation-list">
+      <view class="operation-item" wx:for="{{windowOperations}}" wx:key="id">
+        <view class="operation-info">
+          <text class="operation-type">{{item.operation_type === 'auto' ? '自动' : '手动'}}开窗</text>
+          <text class="operation-time">{{item.timestamp}}</text>
+        </view>
+        <view class="operation-details">
+          <text class="angle">{{item.angle}}°</text>
+          <text class="condition">{{item.trigger_condition || '手动操作'}}</text>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view wx:if="{{windowOperations.length === 0}}" class="empty">
+        <text>暂无开窗记录</text>
+      </view>
+    </view>
+  </view>
+</view>

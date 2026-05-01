@@ -1,0 +1,207 @@
+/* 自动开窗规则页面样式 - 医院环境主题 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f4f8 0%, #f5fafc 100%);
+  padding: 24rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  padding: 40rpx;
+  border-radius: 24rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 10rpx 32rpx rgba(30, 136, 229, 0.3);
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+}
+
+.rule-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  padding-left: 50rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.rule-title {
+  display: flex;
+  align-items: center;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #F5F7FA;
+}
+
+.rule-title .icon {
+  margin-right: 12rpx;
+  font-size: 36rpx;
+}
+
+.rule-card {
+  background: linear-gradient(135deg, #F8FAFC 0%, #F5F7FA 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  padding-left: 25rpx;
+  margin-bottom: 20rpx;
+}
+
+.rule-card:last-child {
+  margin-bottom: 0;
+}
+
+.rule-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.rule-icon {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin-right: 18rpx;
+}
+
+.rule-icon.co {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  color: #EF6C00;
+}
+
+.rule-icon.temp {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  color: #1565C0;
+}
+
+.rule-icon.flame {
+  background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+  color: #C62828;
+}
+
+.rule-info {
+  flex: 1;
+}
+
+.rule-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin-bottom: 6rpx;
+}
+
+.rule-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #546E7A;
+}
+
+.rule-switch {
+  transform: scale(1.2);
+}
+
+.rule-config {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20rpx;
+  border-top: 2rpx dashed #ECEFF1;
+}
+
+.config-label {
+  font-size: 28rpx;
+  color: #546E7A;
+}
+
+.angle-selector {
+  display: flex;
+  gap: 16rpx;
+}
+
+.angle-btn {
+  padding: 16rpx 32rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: 2rpx solid #ECEFF1;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.angle-btn.active {
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  color: #fff;
+  border-color: #1E88E5;
+}
+
+.info-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.info-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1A237E;
+  margin-bottom: 20rpx;
+  position: relative;
+  padding-left: 16rpx;
+}
+
+.info-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 24rpx;
+  background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+  border-radius: 3rpx;
+}
+
+.info-list {
+  padding-left: 16rpx;
+}
+
+.info-item {
+  display: block;
+  font-size: 28rpx;
+  color: #546E7A;
+  margin-bottom: 14rpx;
+}
+
+.submit-section {
+  padding: 32rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 16rpx;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(30, 136, 229, 0.3);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}

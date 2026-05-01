@@ -1,0 +1,72 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- 用户信息 -->
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar_url || '/images/images6.png'}}"></image>
+      <view class="user-details">
+        <text class="nickname">{{userInfo.nickname || '未登录'}}</text>
+        <text class="department">{{userInfo.department_name || '未绑定科室'}}</text>
+      </view>
+    </view>
+    
+    <!-- 环境数据概览 -->
+    <view class="overview">
+      <text class="section-title">环境数据概览</text>
+      <view class="overview-cards">
+        <view class="card">
+          <text class="card-title">温度</text>
+          <text class="card-value">{{latestEnvData.temperature || '--'}}℃</text>
+        </view>
+        <view class="card">
+          <text class="card-title">湿度</text>
+          <text class="card-value">{{latestEnvData.humidity || '--'}}%</text>
+        </view>
+        <view class="card">
+          <text class="card-title">CO浓度</text>
+          <text class="card-value">{{latestEnvData.co_concentration || '--'}}</text>
+        </view>
+        <view class="card">
+          <text class="card-title">光照</text>
+          <text class="card-value">{{latestEnvData.light_intensity || '--'}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 设备状态 -->
+    <view class="device-status">
+      <text class="section-title">设备状态</text>
+      <view class="status-list">
+        <view class="status-item" wx:for="{{devices}}" wx:key="id">
+          <text class="device-name">{{item.name}}</text>
+          <view class="status-badge {{item.status === 'online' ? 'online' : 'offline'}}">
+            {{item.status === 'online' ? '在线' : '离线'}}
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 快速操作 -->
+    <view class="quick-actions">
+      <text class="section-title">快速操作</text>
+      <view class="action-buttons">
+        <view class="action-btn" bindtap="goToDevices">
+          <image class="action-icon" src="/images/images2.png"></image>
+          <text>设备管理</text>
+        </view>
+        <view class="action-btn" bindtap="goToEnvironment">
+          <image class="action-icon" src="/images/images3.png"></image>
+          <text>环境数据</text>
+        </view>
+        <view class="action-btn" bindtap="goToAlerts">
+          <image class="action-icon" src="/images/images4.png"></image>
+          <text>报警管理</text>
+        </view>
+        <view class="action-btn" bindtap="goToSettings">
+          <image class="action-icon" src="/images/images5.png"></image>
+          <text>系统设置</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

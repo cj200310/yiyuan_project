@@ -1,0 +1,189 @@
+<view class="container">
+  <view class="header">
+    <text class="title">数据概览</text>
+    <view class="date-info">
+      <text>{{currentDate}}</text>
+    </view>
+  </view>
+  
+  <!-- 核心统计卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card">
+      <view class="stat-icon-wrap blue">
+        <text class="stat-icon">🔌</text>
+      </view>
+      <view class="stat-content">
+        <text class="stat-value">{{stats.deviceOnlineRate}}%</text>
+        <text class="stat-label">设备在线率</text>
+        <text class="stat-sub">{{stats.onlineCount}}/{{stats.totalCount}} 台在线</text>
+      </view>
+    </view>
+    
+    <view class="stat-card">
+      <view class="stat-icon-wrap orange">
+        <text class="stat-icon">🌡️</text>
+      </view>
+      <view class="stat-content">
+        <text class="stat-value">{{stats.avgTemperature}}°C</text>
+        <text class="stat-label">平均温度</text>
+        <text class="stat-sub">当前监测数据</text>
+      </view>
+    </view>
+    
+    <view class="stat-card">
+      <view class="stat-icon-wrap cyan">
+        <text class="stat-icon">💧</text>
+      </view>
+      <view class="stat-content">
+        <text class="stat-value">{{stats.avgHumidity}}%</text>
+        <text class="stat-label">平均湿度</text>
+        <text class="stat-sub">当前监测数据</text>
+      </view>
+    </view>
+    
+    <view class="stat-card">
+      <view class="stat-icon-wrap red">
+        <text class="stat-icon">⚠️</text>
+      </view>
+      <view class="stat-content">
+        <text class="stat-value">{{stats.todayAlerts}}</text>
+        <text class="stat-label">今日报警</text>
+        <text class="stat-sub">{{stats.unhandledAlerts}} 条待处理</text>
+      </view>
+    </view>
+    
+    <view class="stat-card">
+      <view class="stat-icon-wrap green">
+        <text class="stat-icon">🪟</text>
+      </view>
+      <view class="stat-content">
+        <text class="stat-value">{{stats.todayWindowOps}}</text>
+        <text class="stat-label">今日开窗</text>
+        <text class="stat-sub">自动{{stats.autoWindowOps}}次 · 手动{{stats.manualWindowOps}}次</text>
+      </view>
+    </view>
+    
+    <view class="stat-card">
+      <view class="stat-icon-wrap purple">
+        <text class="stat-icon">🌫️</text>
+      </view>
+      <view class="stat-content">
+        <text class="stat-value">{{stats.avgCoLevel}} ppm</text>
+        <text class="stat-label">平均CO浓度</text>
+        <text class="stat-sub">当前监测数据</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 趋势图表区域 -->
+  <view class="chart-section">
+    <view class="section-header">
+      <text class="section-title">环境数据趋势</text>
+      <view class="time-filter">
+        <text class="filter-item {{timeRange === '24h' ? 'active' : ''}}" bindtap="onTimeRangeTap" data-range="24h">24小时</text>
+        <text class="filter-item {{timeRange === '7d' ? 'active' : ''}}" bindtap="onTimeRangeTap" data-range="7d">7天</text>
+        <text class="filter-item {{timeRange === '30d' ? 'active' : ''}}" bindtap="onTimeRangeTap" data-range="30d">30天</text>
+      </view>
+    </view>
+    
+    <!-- 温度趋势图 -->
+    <view class="chart-card">
+      <view class="chart-header">
+        <text class="chart-title">温度变化趋势</text>
+        <text class="chart-unit">°C</text>
+      </view>
+      <view class="chart-container">
+        <view class="chart-y-axis">
+          <text>35</text>
+          <text>30</text>
+          <text>25</text>
+          <text>20</text>
+          <text>15</text>
+        </view>
+        <view class="chart-area">
+          <view class="chart-line">
+            <view wx:for="{{tempChartData}}" wx:key="index" class="chart-point" style="left: {{item.x}}%; bottom: {{item.y}}%;">
+              <view class="point-dot"></view>
+            </view>
+          </view>
+          <view class="chart-bar-group">
+            <view wx:for="{{tempChartData}}" wx:key="index" class="chart-bar" style="left: {{item.x}}%; height: {{item.y}}%;">
+              <view class="bar-tooltip">{{item.value}}°C</view>
+            </view>
+          </view>
+          <view class="chart-x-axis">
+            <text wx:for="{{xAxisLabels}}" wx:key="index">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 湿度趋势图 -->
+    <view class="chart-card">
+      <view class="chart-header">
+        <text class="chart-title">湿度变化趋势</text>
+        <text class="chart-unit">%</text>
+      </view>
+      <view class="chart-container">
+        <view class="chart-y-axis">
+          <text>100</text>
+          <text>75</text>
+          <text>50</text>
+          <text>25</text>
+          <text>0</text>
+        </view>
+        <view class="chart-area">
+          <view class="chart-bar-group humidity">
+            <view wx:for="{{humidityChartData}}" wx:key="index" class="chart-bar" style="left: {{item.x}}%; height: {{item.y}}%;">
+              <view class="bar-tooltip">{{item.value}}%</view>
+            </view>
+          </view>
+          <view class="chart-x-axis">
+            <text wx:for="{{xAxisLabels}}" wx:key="index">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 报警统计 -->
+  <view class="alarm-section">
+    <view class="section-header">
+      <text class="section-title">报警类型分布</text>
+    </view>
+    <view class="alarm-chart">
+      <view class="pie-chart">
+        <view class="pie-slice co" style="transform: rotate(0deg); clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 50% 0%);"></view>
+        <view class="pie-slice temp" style="transform: rotate(120deg); clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 50% 0%);"></view>
+        <view class="pie-slice humidity" style="transform: rotate(240deg); clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 50% 0%);"></view>
+        <view class="pie-center">
+          <text class="pie-total">{{stats.todayAlerts}}</text>
+          <text class="pie-label">今日报警</text>
+        </view>
+      </view>
+      <view class="alarm-legend">
+        <view class="legend-item">
+          <view class="legend-dot co"></view>
+          <text class="legend-label">CO超标</text>
+          <text class="legend-value">{{stats.alarmByType.co || 0}}次</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot temp"></view>
+          <text class="legend-label">温度异常</text>
+          <text class="legend-value">{{stats.alarmByType.temp || 0}}次</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot humidity"></view>
+          <text class="legend-label">湿度异常</text>
+          <text class="legend-value">{{stats.alarmByType.humidity || 0}}次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 快速操作区 -->
+  <view class="quick-actions">
+    <button class="quick-btn" bindtap="refreshData">🔄 刷新数据</button>
+    <button class="quick-btn" bindtap="exportReport">📥 导出报表</button>
+  </view>
+</view>

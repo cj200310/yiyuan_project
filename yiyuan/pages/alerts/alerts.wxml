@@ -1,0 +1,113 @@
+<!--alerts.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="page-title">🔔 报警管理</text>
+    <text class="page-subtitle">实时监控报警事件</text>
+  </view>
+  
+  <!-- 报警统计 -->
+  <view class="stats-row">
+    <view class="stat-card">
+      <text class="stat-icon">📊</text>
+      <text class="stat-value">{{totalCount}}</text>
+      <text class="stat-label">全部报警</text>
+    </view>
+    <view class="stat-card warning">
+      <text class="stat-icon">⚠️</text>
+      <text class="stat-value">{{unprocessedCount}}</text>
+      <text class="stat-label">未处理</text>
+    </view>
+    <view class="stat-card success">
+      <text class="stat-icon">✅</text>
+      <text class="stat-value">{{todayCount}}</text>
+      <text class="stat-label">今日新增</text>
+    </view>
+  </view>
+  
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view class="filter-tab {{filterStatus === 'all' ? 'active' : ''}}" bindtap="setFilterStatus" data-status="all">全部</view>
+    <view class="filter-tab {{filterStatus === 'unprocessed' ? 'active' : ''}}" bindtap="setFilterStatus" data-status="unprocessed">未处理</view>
+    <view class="filter-tab {{filterStatus === 'processed' ? 'active' : ''}}" bindtap="setFilterStatus" data-status="processed">已处理</view>
+  </view>
+  
+  <!-- 报警列表 -->
+  <view class="alert-list">
+    <view class="alert-card" wx:for="{{alerts}}" wx:key="id" bindtap="showAlertDetail" data-alert-id="{{item.id}}">
+      <view class="alert-header">
+        <view class="alert-icon {{item.alert_type}}">
+          <text>{{item.icon}}</text>
+        </view>
+        <view class="alert-info">
+          <text class="alert-title">{{item.typeText}}</text>
+          <text class="alert-device">{{item.device_name}}</text>
+        </view>
+        <view class="alert-status-tag {{item.status}}">
+          {{item.statusText}}
+        </view>
+      </view>
+      <view class="alert-body">
+        <text class="alert-message">{{item.message}}</text>
+      </view>
+      <view class="alert-footer">
+        <text class="alert-time">{{formatTime(item.timestamp)}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{alerts.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无报警事件</text>
+    </view>
+  </view>
+  
+  <!-- 报警详情弹窗 -->
+  <view wx:if="{{showDetail}}" class="modal-overlay" bindtap="closeAlertDetail">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">报警详情</text>
+        <text class="modal-close" bindtap="closeAlertDetail">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="detail-section">
+          <view class="detail-icon {{currentAlert.alert_type}}">
+            <text>{{currentAlert.icon}}</text>
+          </view>
+          <text class="detail-title">{{currentAlert.typeText}}</text>
+          <view class="detail-status {{currentAlert.status}}">
+            {{currentAlert.statusText}}
+          </view>
+        </view>
+        
+        <view class="detail-info">
+          <view class="info-item">
+            <text class="info-label">📝 报警信息</text>
+            <text class="info-value">{{currentAlert.message}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">📱 报警设备</text>
+            <text class="info-value">{{currentAlert.device_name}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">🕐 报警时间</text>
+            <text class="info-value">{{currentAlert.timestamp}}</text>
+          </view>
+          <view wx:if="{{currentAlert.processed_by && currentAlert.processor_name}}" class="info-item">
+            <text class="info-label">👤 处理人</text>
+            <text class="info-value">{{currentAlert.processor_name}}</text>
+          </view>
+          <view wx:if="{{currentAlert.processed_at}}" class="info-item">
+            <text class="info-label">✓ 处理时间</text>
+            <text class="info-value">{{currentAlert.processed_at}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view wx:if="{{currentAlert.status === 'unprocessed'}}" class="action-btn secondary" bindtap="processAlert" data-status="viewed">标记为已查看</view>
+        <view wx:if="{{currentAlert.status === 'unprocessed' || currentAlert.status === 'viewed'}}" class="action-btn primary" bindtap="processAlert" data-status="processed">标记为已处理</view>
+        <view class="action-btn outline" bindtap="processAlert" data-status="false_alarm">标记为误报</view>
+      </view>
+    </view>
+  </view>
+</view>

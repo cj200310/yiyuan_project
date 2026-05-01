@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="header">
+    <text class="title">自动开窗规则</text>
+  </view>
+  
+  <view class="rule-section">
+    <view class="section-title">
+      <text class="icon">📋</text>
+      <text>触发规则</text>
+    </view>
+    
+    <view class="rule-card">
+      <view class="rule-icon humidity">💧</view>
+      <view class="rule-content">
+        <text class="rule-name">温湿度异常</text>
+        <text class="rule-desc">当温度超过30°C或湿度超过60%时触发</text>
+        <text class="rule-action">自动开窗角度：45°</text>
+      </view>
+    </view>
+    
+    <view class="rule-card">
+      <view class="rule-icon co">⚠️</view>
+      <view class="rule-content">
+        <text class="rule-name">CO浓度超标</text>
+        <text class="rule-desc">当CO浓度超过100ppm时触发</text>
+        <text class="rule-action">自动开窗角度：90°</text>
+      </view>
+    </view>
+    
+    <view class="rule-card">
+      <view class="rule-icon flame">🔥</view>
+      <view class="rule-content">
+        <text class="rule-name">火焰检测</text>
+        <text class="rule-desc">当检测到火焰时触发</text>
+        <text class="rule-action">自动开窗角度：90°</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="history-section">
+    <view class="section-title">
+      <text class="icon">📊</text>
+      <text>自动开窗记录</text>
+    </view>
+    
+    <view wx:if="{{history.length === 0}}" class="empty-history">
+      <text>暂无自动开窗记录</text>
+    </view>
+    
+    <view wx:else class="history-list">
+      <view wx:for="{{history}}" wx:key="id" class="history-item">
+        <view class="history-time">{{item.timestamp}}</view>
+        <view class="history-info">
+          <text class="history-trigger">{{item.trigger_condition}}</text>
+          <text class="history-angle">开窗角度：{{item.angle}}°</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="footer">
+    <text class="footer-text">自动开窗由设备根据环境传感器数据自动触发</text>
+  </view>
+</view>

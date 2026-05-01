@@ -1,0 +1,73 @@
+<!--admin.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="page-title">管理员功能</text>
+    <text class="page-subtitle">系统管理中心</text>
+  </view>
+  
+  <view class="menu-grid">
+    <view class="menu-card" bindtap="goToUserManagement">
+      <view class="card-icon user-icon">
+        <text class="icon-text">👤</text>
+      </view>
+      <text class="card-title">用户管理</text>
+      <text class="card-desc">管理用户账号</text>
+    </view>
+    
+    <view class="menu-card" bindtap="goToDepartmentManagement">
+      <view class="card-icon dept-icon">
+        <text class="icon-text">🏥</text>
+      </view>
+      <text class="card-title">科室配置</text>
+      <text class="card-desc">管理科室信息</text>
+    </view>
+    
+    <view class="menu-card" bindtap="goToAlertThresholds">
+      <view class="card-icon threshold-icon">
+        <text class="icon-text">⚙️</text>
+      </view>
+      <text class="card-title">报警阈值</text>
+      <text class="card-desc">设置报警参数</text>
+    </view>
+    
+    <view class="menu-card" bindtap="goToAutoWindowRules">
+      <view class="card-icon window-icon">
+        <text class="icon-text">🪟</text>
+      </view>
+      <text class="card-title">自动开窗</text>
+      <text class="card-desc">配置开窗规则</text>
+    </view>
+    
+    <view class="menu-card" bindtap="goToAlertRules">
+      <view class="card-icon alert-icon">
+        <text class="icon-text">🔔</text>
+      </view>
+      <text class="card-title">报警规则</text>
+      <text class="card-desc">管理报警设置</text>
+    </view>
+    
+    <view class="menu-card" bindtap="goToDeviceManagement">
+      <view class="card-icon device-icon">
+        <text class="icon-text">📱</text>
+      </view>
+      <text class="card-title">设备管理</text>
+      <text class="card-desc">管理设备信息</text>
+    </view>
+    
+    <view class="menu-card" bindtap="goToDeviceStatus">
+      <view class="card-icon stats-icon">
+        <text class="icon-text">📊</text>
+      </view>
+      <text class="card-title">数据统计</text>
+      <text class="card-desc">查看数据分析</text>
+    </view>
+    
+    <view class="menu-card" bindtap="goToEnvironmentPrediction">
+      <view class="card-icon prediction-icon">
+        <text class="icon-text">📈</text>
+      </view>
+      <text class="card-title">环境预测</text>
+      <text class="card-desc">温湿度趋势预测</text>
+    </view>
+  </view>
+</view>
